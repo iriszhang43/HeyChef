@@ -1,0 +1,530 @@
+ /* ===== Base / Reset ===== */
+ *,
+ *::before,
+ *::after {
+   box-sizing: border-box
+ }
+
+ :root,
+ html,
+ body {
+   font-family: "proxima-nova", sans-serif;
+ }
+
+ input,
+ textarea,
+ select,
+ button,
+ option,
+ optgroup {
+   font-family: inherit;
+   font-size: 100%;
+ }
+
+ html {
+   scrollbar-gutter: stable both-edges;
+ }
+
+ html,
+ body {
+   height: 100%;
+   margin: 0;
+   overflow-y: scroll;
+ }
+
+ body {
+   min-height: 100svh;
+   /* safer on mobile than 100vh */
+   display: flex;
+   flex-direction: column;
+   color: var(--primary);
+   background: #ffefd4;
+ }
+
+ img {
+   max-width: 100%;
+   display: block
+ }
+
+ button {
+   font: inherit;
+   cursor: pointer
+ }
+
+ :root {
+   --primary: rgb(255, 134, 47);
+   --border: rgb(255, 134, 47);
+   --secondary: #ffefd4;
+   --radius: 0;
+   --shadow: none;
+   --rule-margin: 36px;
+   --header-h: 72px;
+   --maxw: 1100px;
+
+   /* ===== Modal theming ===== */
+   --overlay: rgba(0, 0, 0, .45);
+   /* warm off-white to fit your palette */
+   --modal-radius: 16px;
+   --modal-shadow: 0 20px 60px rgba(0, 0, 0, .25);
+   --modal-maxw: min(920px, 96vw);
+   --modal-gap: 16px;
+   --modal-border: 2px solid var(--border);
+
+ }
+
+ .site-header {
+   position: fixed;
+   inset: 0 0 auto 0;
+   height: var(--header-h);
+   z-index: 10;
+   background: #ffefd4;
+   display: flex;
+  flex-direction: row;
+  justify-content: start;
+  align-items: baseline;
+  gap:25px;
+  flex-wrap: nowrap;
+   padding: 18px var(--rule-margin);
+   border-bottom: 2px solid var(--border);
+ }
+
+ .site-header h1 {
+   margin: 0;
+   font-size: clamp(20px, 4vw, 28px);
+   font-weight: 700;
+ }
+
+ .site-tagline {
+  font-style: italic;
+  font-size: 18px;
+  color: var(--primary);
+}
+
+ main.container {
+   display: flex;
+   flex-direction: column;
+   flex: 1 0 auto;
+   min-height: calc(100svh - var(--header-h));
+ }
+
+ .container {
+   max-width: var(--maxw);
+   margin: 0 auto;
+   padding: calc(var(--header-h) + 50px) var(--rule-margin) 24px;
+   display: block;
+   box-sizing: border-box;
+   width: min(100%, var(--maxw));
+ }
+
+ .searchbar {
+   display: grid;
+   grid-template-columns: auto auto 1fr auto auto auto;
+   gap: 8px;
+   align-items: stretch;
+   margin-bottom: 30px;
+ }
+
+ /* ===== Autocomplete ===== */
+.autocomplete {
+  display: none;           /* shown via JS */
+  position: absolute;
+  z-index: 20;
+  max-height: 260px;
+  overflow: auto;
+  border: 2px solid var(--border);
+  background: var(--secondary);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.autocomplete.open { display: block; }
+
+.autocomplete-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  line-height: 1.2;
+  color: var(--primary);
+}
+
+.autocomplete-item:hover,
+.autocomplete-item[aria-selected="true"] {
+  background: var(--primary);
+  color: var(--secondary);
+}
+
+/* Make the dropdown align with the input */
+.searchbar {
+  position: relative; /* so the dropdown can absolutely position under the input */
+}
+
+/* Ensure the dropdown is exactly under the input field */
+.autocomplete {
+  /* We’ll size/position it in JS to match the input’s width/left and sit just below it */
+  left: 0;
+  top: 100%; /* We’ll adjust with JS to exact pixel under the input */
+}
+
+
+ .select-inline {
+   border: 2px solid var(--border);
+   background: transparent;
+   min-width: 160px;
+   height: 30px;
+   display: flex;
+   align-items: center;
+ }
+
+ .select-inline select {
+   padding: 5px 10px;
+   font-size: 1rem;
+   border: none;
+   width: 100%;
+   background: transparent;
+   color: var(--primary);
+   height: auto;
+   appearance: menulist;
+ }
+
+ .select-inline select:focus {
+   outline: none
+ }
+
+ .input {
+   padding: 0 14px;
+   border: 2px solid var(--border);
+   background: transparent;
+   font-size: 1rem;
+   height: 30px;
+   line-height: 1.2;
+ }
+
+ .input:focus {
+   outline: none
+ }
+
+ .btn {
+   padding: 0 16px;
+   border: 2px solid var(--border);
+   background: transparent;
+   color: var(--primary);
+   height: 30px;
+   border-radius: 0;
+   font-size: 1rem;
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   transition: background .15s ease, color .15s ease, border-color .15s ease;
+ }
+
+ .btn:hover,
+ .btn.ghost:hover,
+ .btn.secondary:hover {
+   background: var(--primary);
+   color: var(--secondary);
+   text-decoration: none;
+   /* for <a class="btn ghost"> */
+ }
+
+ .btn.secondary {
+   border-color: var(--border);
+   color: var(--primary)
+ }
+
+ .btn.ghost {
+   background: transparent;
+   color: var(--primary);
+   text-decoration: none;
+ }
+
+ /* Chips under search */
+ #chips {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 8px;
+   margin: 6px 0 12px
+ }
+
+ .chip {
+   display: inline-block;
+   padding: 5px 10px;
+   border: 2px solid var(--border);
+   font-size: 1rem;
+   color: var(--primary);
+   background: transparent;
+   cursor: pointer;
+   transition: background .15s ease, color .15s ease, border-color .15s ease;
+ }
+
+ .chip:hover {
+   background: var(--primary);
+   color: var(--secondary);
+ }
+
+ /* Grid */
+ .grid {
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
+   gap: 25px;
+   margin-top: 8px;
+ }
+
+ .card {
+   border-radius: var(--radius);
+   overflow: hidden;
+   display: flex;
+   flex-direction: column
+ }
+
+ .card img {
+   width: 100%;
+   height: 250px;
+   object-fit: cover;
+   border: 2px solid var(--border)
+ }
+
+ .card .body {
+   padding: 10px 0;
+   flex: 1;
+   display: flex;
+   flex-direction: column
+ }
+
+ .card h3 {
+   font-size: 16px;
+   line-height: 1.2;
+   margin: 0
+ }
+
+ .meta {
+   font-size: 12px;
+   color: var(--primary);
+   padding-bottom: 1rem;
+ }
+
+ .modal .meta {
+   font-size: 18px;
+   padding-bottom: 0rem;
+ }
+
+ .actions {
+   display: flex;
+   gap: 8px;
+   margin-top: auto
+ }
+
+ /* Status */
+ .status {
+   margin: 12px 0
+ }
+
+ .banner {
+   padding-top: 30px;
+   color: var(--primary);
+   text-align: center;
+ }
+
+ /* Responsive */
+ @media (max-width:900px) {
+   .container {
+     padding: calc(var(--header-h) + 16px) 12px 20px;
+   }
+
+   .searchbar {
+     grid-template-columns: 1fr;
+   }
+
+   .grid {
+     grid-template-columns: 1fr;
+   }
+
+   .select-inline {
+     order: 1
+   }
+
+   .input {
+     order: 2
+   }
+
+   .btn {
+     order: 3
+   }
+
+ }
+
+
+ #loadMoreWrap {
+   display: none;
+   text-align: center;
+   margin: 20px 0 10px;
+ }
+
+ #loadMoreWrap .btn {
+   margin-top: 30px;
+ }
+
+ #status {
+   display: none;
+ }
+
+ .site-footer {
+   padding: 28px 8px;
+   color: var(--primary);
+   font-size: 12px;
+   text-align: center;
+ }
+
+ /* Overlay container (hidden by default) */
+ #modal.modal {
+   position: fixed;
+   inset: 0;
+   display: none;
+   align-items: center;
+   justify-content: center;
+   padding: 24px;
+   background: var(--overlay);
+   z-index: 50;
+ }
+
+ #modal[aria-hidden="false"] {
+   display: flex;
+ }
+
+ #modal .dialog {
+   width: var(--modal-maxw);
+   height: 72vh;
+   max-height: none;
+   overflow: hidden;
+   background: var(--secondary);
+   border: var(--modal-border);
+   box-shadow: var(--modal-shadow);
+   animation: modalIn .18s ease-out;
+   display: flex;
+   flex-direction: column;
+ }
+
+ .dialog-header,
+ .dialog-footer {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   padding: 12px 16px;
+   border-bottom: 2px solid var(--border);
+ }
+
+ .dialog-footer {
+   border-top: 2px solid var(--border);
+   border-bottom: none;
+   gap: 10px;
+   justify-content: flex-end;
+ }
+
+ .dialog-title {
+   font-weight: 700;
+   font-size: 24px;
+ }
+
+ .dialog-body {
+   flex: 1 1 auto;
+   min-height: 0;
+   display: grid;
+   grid-template-columns: 1fr 1.5fr;
+   gap: var(--modal-gap);
+   padding: 0 16px;
+   overflow: hidden;
+ }
+
+ .dialog-media {
+   position: sticky;
+   margin-top: 16px;
+   align-self: start;
+   height: 100%;
+   display: flex;
+   align-items: start;
+   justify-content: center;
+ }
+
+ .dialog-media img {
+   width: 100%;
+   height: 250px;
+   width: 100%;
+   border: 2px solid var(--border);
+   object-fit: cover;
+ }
+
+ /* Right column: the ONLY thing that scrolls */
+ .dialog-content {
+   overflow: auto;
+   overscroll-behavior: contain;
+   padding-top: 16px;
+   padding-left: 24px;
+   padding-right: 8px;
+   /* small gutter so scrollbar doesn't hug text */
+ }
+
+ .dialog-content .meta {
+   color: var(--primary);
+   margin-bottom: 8px;
+ }
+
+ .dialog-close {
+   line-height: 1;
+   padding: 0 10px;
+   height: 28px;
+   border-color: var(--border);
+ }
+
+ /* Small screens: stack; right side still scrolls */
+ @media (max-width: 768px) {
+   .dialog-body {
+     grid-template-columns: 1fr;
+   }
+
+   .dialog-media {
+     position: sticky;
+     top: 0;
+     height: auto;
+     align-items: center;
+     justify-content: center;
+   }
+
+   .dialog-media img {
+     max-height: 40vh;
+     object-fit: cover;
+   }
+ }
+
+ /* Reduce motion friendly */
+ @media (prefers-reduced-motion: reduce) {
+   #modal .dialog {
+     animation: none;
+   }
+ }
+
+ @keyframes modalIn {
+   from {
+     transform: translateY(8px);
+     opacity: 0;
+   }
+
+   to {
+     transform: translateY(0);
+     opacity: 1;
+   }
+ }
+
+ body.modal-open {
+   overflow: hidden;
+ }
+
+
+ .input::placeholder {
+   color: var(--primary);
+   font-style: italic;
+ }
+
+ .input,
+ textarea,
+ .select-inline select {
+   color: var(--primary);
+   caret-color: var(--primary);
+ }

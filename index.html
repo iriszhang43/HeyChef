@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://use.typekit.net/lic6rpk.css">
+  <link rel="stylesheet" href="style.css">
+
+  <title>Hey Chef</title>
+</head>
+<style>
+
+</style>
+
+<body>
+  <header class="site-header">
+    <h1>Hey Chef</h1>
+    <p class="site-tagline">Your fridge-friendly recipe finder</p>
+  </header>
+
+  <main class="container">
+    <!-- Search Row (Cuisine on the left, then input, then buttons) -->
+    <section class="searchbar" aria-label="Search">
+      <div class="select-inline" aria-label="Cuisine selector">
+        <select id="areaSelect">
+          <option value="">Any cuisine</option>
+          <!-- JS will populate -->
+        </select>
+      </div>
+      <div class="select-inline" aria-label="Category selector">
+        <select id="categorySelect">
+          <option value="">Any category</option>
+          <!-- JS will populate -->
+        </select>
+      </div>
+
+      <input id="ingredients" class="input" type="text"
+        placeholder="What ingredients do you have? e.g., chicken, garlic, rice" aria-label="Ingredients" />
+      <!-- Autocomplete dropdown (hidden by default) -->
+<div id="autocomplete" class="autocomplete" role="listbox" aria-label="Ingredient suggestions"></div>
+
+      <button id="searchBtn" class="btn" aria-label="Find recipes">Find</button>
+      <button id="clearBtn" class="btn ghost" aria-label="Clear search">Clear</button>
+      <button id="randomSearchBtn" class="btn secondary" aria-label="Randomize">Randomize</button>
+    </section>
+
+    <!-- Chips -->
+    <div id="chips" aria-live="polite"></div>
+
+    <!-- Results -->
+    <div id="grid" class="grid" aria-live="polite" aria-busy="false"></div>
+    <!-- Load more -->
+    <div id="loadMoreWrap">
+      <button id="loadMoreBtn" class="btn">Load more</button>
+    </div>
+
+    <!-- Status (inline) -->
+    <div id="status" class="status">
+      <div id="statusBanner" class="banner info" role="status"></div>
+    </div>
+
+  </main>
+
+  <!-- Modal (Details) -->
+  <!-- Modal (Details) -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="dialogTitle">
+    <div class="dialog">
+      <div class="dialog-header">
+        <div id="dialogTitle" class="dialog-title">Recipe Title</div>
+        <button id="closeModal" class="btn ghost dialog-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="dialog-body">
+        <div class="dialog-media">
+          <img id="dialogImg" src="" alt="Recipe image" />
+        </div>
+        <div id="dialogContent" class="dialog-content">
+          <div class="meta" id="dialogMeta">Area • Category</div>
+          <h4>Ingredients</h4>
+          <ul id="dialogIngredients"></ul>
+          <h4>Instructions</h4>
+          <p id="dialogInstructions"></p>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <a id="dialogYoutube" class="btn ghost" href="#" target="_blank" rel="noopener">YouTube ▶</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    © <span id="year"></span> What's in your fridge?
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
